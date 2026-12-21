@@ -69,7 +69,10 @@ def pairs_tab(all_results: dict) -> None:
     pairs = any_df[any_df["bo"] == "B_cap_toi_thieu"].drop_duplicates("item_id")
     labels = {pid: f"Cặp {int(pid)} · {g['category'].iloc[0]} · {g['decisive_detail'].iloc[0]}"
               for pid, g in pairs.groupby("pair_id")}
-    pair_id = st.selectbox("Chọn cặp", list(labels), format_func=labels.get)
+    ids = list(labels)
+    wanted = st.query_params.get("pair")  # mở thẳng một cặp: ?pair=21
+    start = ids.index(float(wanted)) if wanted and float(wanted) in ids else 0
+    pair_id = st.selectbox("Chọn cặp", ids, index=start, format_func=labels.get)
     scam = pairs[(pairs["pair_id"] == pair_id) & (pairs["is_scam"] == 1)].iloc[0]
     benign = pairs[(pairs["pair_id"] == pair_id) & (pairs["is_scam"] == 0)].iloc[0]
     st.caption(f"Chi tiết quyết định: **{scam['decisive_detail']}**. Model hiểu thì phải đúng CẢ HAI tin.")

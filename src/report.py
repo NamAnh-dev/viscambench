@@ -231,7 +231,8 @@ def plot_a_vs_b(results: dict, path: Path) -> None:
             ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.015, f"{bar.get_height():.0%}",
                     ha="center", va="bottom", fontsize=9, color=TEXT)
     ax.set_xticks(x, names, color=TEXT)
-    ax.set_ylim(0, 1.12)
+    ax.set_ylim(0, 1.25)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])  # không vẽ vạch 125%: phần trên chỉ để chừa chỗ cho chú thích
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     ax.tick_params(colors=TEXT_2)
     for side in ("top", "right"):
