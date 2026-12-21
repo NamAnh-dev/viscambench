@@ -1,0 +1,7 @@
+# Màu giao diện: nền sáng, điểm nhấn xanh dương
+[theme]
+base = "light"
+primaryColor = "#257de0"
+
+[browser]
+gatherUsageStats = false
