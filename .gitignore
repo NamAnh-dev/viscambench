@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Dữ liệu gốc không đưa lên GitHub: tải bằng python -m src.download_data
+data/raw/
+# Nhật ký chạy dài
+results/log_*.txt
