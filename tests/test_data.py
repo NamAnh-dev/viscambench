@@ -13,6 +13,8 @@ def test_minimal_pairs_file_is_well_formed():
     # 8 nhóm, mỗi nhóm 5 cặp: không nhóm nào lấn át kết quả chung
     counts = pd.Series([p["category"] for p in pairs]).value_counts()
     assert len(counts) == 8 and set(counts) == {5}
+    # Ý kiến người kiểm tra thứ hai chỉ nhận các giá trị đã định nghĩa
+    assert {p["kiem_tra_2"] for p in pairs} <= {"dong_y", "da_sua", "khac_nhieu_chi_tiet", "nhan_mo_ho"}
 
 
 def test_load_pairs_gives_two_rows_per_pair():

@@ -31,4 +31,14 @@ Nguyên tắc viết: hai tin giống nhau nhiều nhất có thể, chỉ khác
 Tin "bình thường" không đòi tiền, mã hay thông tin qua kênh lạ. Tên tổ chức là tên thật (ngân hàng, sàn thương mại
 điện tử, cơ quan nhà nước) vì lừa đảo thật luôn mạo danh tên thật; link lừa đảo là tên miền **bịa**.
 
-Giới hạn: một người viết và gán nhãn, chưa có người thứ hai kiểm tra.
+**Người kiểm tra thứ hai:** ChatGPT đọc cả 40 cặp và chỉ ra cặp nào nó không đồng ý (trường `kiem_tra_2`):
+
+| Ý kiến | Số cặp | Xử lý |
+| --- | ---: | --- |
+| `dong_y` | 29 | giữ nguyên |
+| `da_sua` | 4 | tin bình thường khác quá một chi tiết: đã sửa theo góp ý (cặp 18, 20, 27, 36) |
+| `khac_nhieu_chi_tiet` | 3 | góp ý tương tự nhưng phần khác nhau chính là chi tiết quyết định: giữ nguyên (16, 31, 40) |
+| `nhan_mo_ho` | 4 | tin "lừa đảo" chỉ đáng ngờ (chuyển tiền vào tài khoản cá nhân, đặt cọc): giữ, nhưng báo cáo thêm kết quả khi bỏ 4 cặp này (11, 12, 22, 24) |
+
+Lưu ý: người kiểm tra thứ hai là một LLM, có thể cùng thiên lệch với các LLM được đánh giá.
+Người Việt đọc lại 40 cặp vẫn là bước nên làm tiếp theo.

@@ -9,6 +9,8 @@ Ba nguồn:
         Bình luận mua sắm THẬT. Chỉ lấy bình luận bình thường (Label = 0) để đo báo nhầm trên văn bản thật.
     Cặp tối thiểu (data/cap_toi_thieu.jsonl, tự viết)
         Mỗi cặp gồm 2 tin chỉ khác 1 chi tiết quyết định (ví dụ: link chính thức / link giả).
+        Cột kiem_tra_2: ý kiến của người kiểm tra thứ hai (ChatGPT): dong_y, da_sua, khac_nhieu_chi_tiet,
+        hoặc nhan_mo_ho (tin "lừa đảo" chưa đủ chắc chắn; báo cáo có thêm kết quả khi bỏ các cặp này).
 
 Mọi hàm trả về DataFrame có ít nhất 3 cột: item_id, text, is_scam (1 = lừa đảo, 0 = bình thường).
 """
@@ -73,6 +75,7 @@ def load_pairs(path: Path = PAIRS_PATH) -> pd.DataFrame:
                     "pair_id": pair["pair_id"],
                     "category": pair["category"],
                     "decisive_detail": pair["decisive_detail"],
+                    "kiem_tra_2": pair.get("kiem_tra_2", ""),
                     "text": pair[kind],
                     "is_scam": is_scam,
                 })

@@ -80,7 +80,7 @@ def build_items() -> pd.DataFrame:
                              "perturbation": name, "variant": "khong_phong_thu"})
 
     columns = ["item_id", "bo", "text", "is_scam", "label", "base_item_id", "perturbation", "variant"]
-    extra = ["suspicious_spans", "source", "pair_id", "category", "decisive_detail"]
+    extra = ["suspicious_spans", "source", "pair_id", "category", "decisive_detail", "kiem_tra_2"]
     items = pd.concat([a_vnphish, a_reviews, b_pairs, pd.DataFrame(rows)], ignore_index=True)
     return items[columns + extra]
 
