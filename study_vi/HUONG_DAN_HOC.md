@@ -18,9 +18,10 @@ Câu chuyện 30 giây khi phỏng vấn:
 
 > "Em làm một benchmark nhỏ cho bài toán phát hiện tin nhắn lừa đảo tiếng Việt. Điểm chính là em tách hai câu hỏi:
 > model đúng bao nhiêu trên dữ liệu quen thuộc, và model có giữ đúng kết luận khi em đổi đúng một chi tiết quyết định
-> hay không. Mô hình TF-IDF đạt 99% trên tập test quen thuộc, nhưng chỉ đúng 12% số cặp tối thiểu và báo nhầm
-> 100% bình luận mua sắm thật: nó học văn phong của dữ liệu chứ không học dấu hiệu lừa đảo. Em cũng đo LLM nhỏ
-> chạy trên CPU: [điền số từ reports/ket_qua.md], và thấy model trích "bằng chứng" không có trong tin nhắn."
+> hay không. Mô hình TF-IDF đạt 99% trên tập test quen thuộc, nhưng chỉ đúng 8% số cặp tối thiểu và báo nhầm
+> 100% bình luận mua sắm thật: nó học văn phong của dữ liệu chứ không học dấu hiệu lừa đảo. LLM nhỏ chạy trên CPU
+> cũng không khá hơn theo kiểu khác: Qwen3 1.7B nói "lừa đảo" với gần như mọi tin (báo nhầm 65% bình luận thật,
+> đúng 5% cặp tối thiểu) và chỉ 3% đoạn "bằng chứng" nó trích là có thật trong tin nhắn."
 
 ## 2. Role hướng tới và skill project chứng minh
 
@@ -33,7 +34,7 @@ Câu chuyện 30 giây khi phỏng vấn:
 
 | Skill | Nằm ở đâu | Cách nói trong CV |
 | --- | --- | --- |
-| Thiết kế đánh giá, tránh "điểm đẹp giả" | `run_benchmark.py` (bộ A / B), `leakage.py` | "Tách đánh giá cùng phân phối và đánh giá độ vững; phát hiện model 99% nhưng 12% trên cặp tối thiểu" |
+| Thiết kế đánh giá, tránh "điểm đẹp giả" | `run_benchmark.py` (bộ A / B), `leakage.py` | "Tách đánh giá cùng phân phối và đánh giá độ vững; phát hiện model 99% nhưng 8% trên cặp tối thiểu" |
 | Thống kê: bootstrap, calibration | `metrics.py` | "Báo cáo khoảng tin cậy bootstrap, Brier score, ECE" |
 | Kiểm thử hành vi (CheckList) | `perturb.py`, `data/cap_toi_thieu.jsonl` | "Viết 40 cặp tối thiểu và 4 phép biến đổi không đổi nhãn" |
 | LLM: structured output, prompt injection | `prompts.py`, `llm.py` | "Ép LLM trả JSON theo schema; đo tác dụng của một dòng phòng thủ prompt injection" |
@@ -125,19 +126,20 @@ pytest -q
 - **"Vì sao không chỉ báo accuracy?"** Tin lừa đảo và tin bình thường có cái giá khác nhau: bỏ sót thì người dùng mất
   tiền, báo nhầm thì người dùng mất lòng tin vào app. Nên em báo riêng hai tỉ lệ, kèm khoảng tin cậy.
 - **"Khoảng tin cậy rộng thế thì kết luận được gì?"** Chỉ kết luận những khác biệt mà khoảng tin cậy không chồng nhau
-  (ví dụ 99% so với 12%). Khác biệt vài phần trăm trên 66 tin thì em nói rõ là chưa đủ dữ liệu.
+  (ví dụ 99% so với 8%). Khác biệt vài phần trăm trên 66 tin thì em nói rõ là chưa đủ dữ liệu.
 - **"Confidence 95 của model nghĩa là gì?"** Là con số model tự khai. Em kiểm tra nó bằng biểu đồ độ tin cậy:
   trong các tin model nói ~90%, thực tế bao nhiêu % là lừa đảo.
 - **"Model trích đúng bằng chứng nhưng kết luận sai thì chấm thế nào?"** Em chấm riêng hai việc, không gộp.
 - **"Đổi prompt thì kết quả đổi, benchmark có đáng tin không?"** Đó là lý do có `PROMPT_VERSION` và thí nghiệm
   "bỏ một dòng phòng thủ": em đo được độ nhạy với prompt thay vì giả vờ nó không tồn tại.
 - **"Cặp tối thiểu do em tự viết, có thiên vị không?"** Có thể. Em chia đều 8 nhóm × 5 cặp, ghi rõ chi tiết quyết định
-  từng cặp, và để người khác kiểm tra lại là bước tiếp theo.
+  từng cặp, nhờ ChatGPT kiểm tra lại (nó nghi ngờ nhãn 4/40 cặp, em báo cáo cả kết quả khi bỏ 4 cặp đó),
+  và để một người Việt khác đọc lại là bước tiếp theo.
 
 ## 9. Giới hạn (nói thẳng trong phỏng vấn sẽ được đánh giá cao)
 
 - VNPhish là tin nhắn **do LLM viết**, không phải tin thật. Tin bình thường gần như toàn là thông báo ngân hàng.
-- 40 cặp tối thiểu do một người viết, chưa có người thứ hai kiểm tra nhãn.
+- 40 cặp tối thiểu do một người viết; người kiểm tra thứ hai là ChatGPT (một LLM), nghi ngờ nhãn 4 cặp.
 - Chỉ thử model nhỏ chạy trên CPU (và Gemini nếu có key). Kết luận không áp dụng cho model lớn.
 - "Xác suất" là con số model tự khai, không phải xác suất đã hiệu chỉnh.
 
@@ -158,5 +160,5 @@ pytest -q
 
 > **ViScamBench**: benchmark phát hiện tin nhắn lừa đảo tiếng Việt cho LLM nhỏ (Python, Ollama, scikit-learn).
 > Tách đánh giá cùng phân phối và đánh giá độ vững (40 cặp tối thiểu, 4 phép biến đổi kiểu CheckList, prompt
-> injection). Phát hiện TF-IDF đạt 99% trên test nhưng chỉ đúng 12% cặp tối thiểu và báo nhầm 100% bình luận thật;
-> báo cáo bootstrap CI, Brier / ECE; 30 test, CI.
+> injection). Phát hiện TF-IDF đạt 99% trên test nhưng chỉ đúng 8% cặp tối thiểu và báo nhầm 100% bình luận thật;
+> LLM 1,7B trích bằng chứng không có trong tin 97% số lần; báo cáo bootstrap CI, Brier / ECE; 30 test, CI.
