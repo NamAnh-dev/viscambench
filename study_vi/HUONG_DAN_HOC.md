@@ -168,3 +168,27 @@ pytest -q
 > injection). Phát hiện TF-IDF đạt 99% trên test nhưng chỉ đúng 8% cặp tối thiểu và báo nhầm 100% bình luận thật;
 > Qwen3 4B đúng 55% cặp; một dòng phòng thủ giảm prompt injection từ 48% xuống 18%; báo cáo bootstrap CI,
 > Brier / ECE; 30 test, CI.
+
+## 12. Giao diện `app/streamlit_app.py`
+
+Chạy sau khi đã có kết quả của ít nhất một model (`src.run_benchmark`): `python -m streamlit run app/streamlit_app.py`.
+
+| Tab | Xem gì | Dùng để luyện |
+| --- | --- | --- |
+| **Cặp tối thiểu** | Hai tin chỉ khác một chi tiết quyết định; mỗi model kết luận gì, trích bằng chứng gì (✗ = đoạn trích không có trong tin). Mở thẳng một cặp bằng `?pair=21` | Chọn 5 cặp, tự đoán model nào sai và vì sao **trước** khi xem |
+| **Tin bị biến đổi** | Bỏ dấu / đổi tên ngân hàng / thêm lời chào / chèn lệnh cho AI: kết luận có đổi không | Giải thích vì sao đổi thứ **không** quyết định mà kết luận đổi là lỗi (invariance) |
+| **Thử tin của bạn** | Dán tin nhắn, xem luật từ khoá, TF-IDF và (nếu Ollama đang chạy) LLM nói gì | Tự viết tin "lừa" được TF-IDF nhưng không lừa được Qwen3 4B, và ngược lại |
+
+Code đáng đọc: `answers_table` gom câu trả lời của mọi model cho một tin; `evidence_text` dùng `is_verbatim`
+(`src/metrics.py`) để đánh dấu bằng chứng bịa. Kết quả đọc từ cache trong `results/`, nên app **không gọi lại LLM**
+cho tab 1–2 (mở nhanh, kết quả giống hệt report). **Nhớ mở app Ollama** trước nếu muốn dùng tab 3 với LLM
+(Ollama đã được tắt tự khởi động cùng Windows).
+
+## 13. Tự kiểm tra trước khi sang Shop Agent
+
+- ☐ Giải thích được vì sao phải tách bộ A (cùng phân phối) và bộ B (độ vững), bằng ví dụ TF-IDF 99% / 8%.
+- ☐ Giải thích được cặp tối thiểu, CheckList invariance và prompt injection, mỗi cái một câu.
+- ☐ Giải thích được Brier, ECE, và vì sao "xác suất tự khai" của 1.7B không tin được.
+- ☐ Giải thích được vì sao kiểm tra bằng chứng **nguyên văn** (97% bằng chứng của 1.7B là bịa).
+- ☐ Giải thích được vì sao model làm theo chỉ dẫn tốt hơn lại dễ bị prompt injection hơn (4B: 48% không phòng thủ).
+- ☐ Làm xong bài tập 1–3 ở mục 7; trả lời trôi các câu ở mục 8; nói pitch 30 giây bằng tiếng Anh.
